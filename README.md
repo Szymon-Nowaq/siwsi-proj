@@ -50,4 +50,4 @@ The time was measured:
 |Metric|Python Function|What it actually counts|
 |--------------------------|--------------------------|--------------------------|
 |Wall time                 | `time.perf_counter()`    |actual real time passed from t0 to t1|
-|CPU time                  |`time.process_time()`     |active SPU cycles summed across all threads |
+|CPU time                  |`time.process_time()`     |active CPU cycles summed across all threads |
