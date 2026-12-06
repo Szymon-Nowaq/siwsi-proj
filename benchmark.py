@@ -22,9 +22,6 @@ def main():
     p.add_argument("--core", type=int, default=0, help="CPU core to pin to")
     args = p.parse_args()
 
-    # MediaPipe sizes its thread pool to the available cores and the sync overhead
-    # grows with it, so pin to one core to get a number comparable across machines.
-    # os.sched_setaffinity(0, {args.core})
     if sys.platform == "linux":
         available_cores = os.sched_getaffinity(0)
         if args.core not in available_cores:
