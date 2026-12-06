@@ -34,11 +34,20 @@ mkdir -p models && curl -L -o models/hand_landmarker.task \
 CPU time per frame is measured with `.venv/bin/python benchmark.py` (320×240 input, one hand in view,
 mean over 100 frames, pinned to one CPU core, camera read excluded). Inference runs on CPU only.
 
-|                          | Laptop 1                                 | Laptop 2 |
-|--------------------------|------------------------------------------|----------|
-| Model                    | Lenovo Legion Pro 7 16IRX9H              |          |
-| CPU                      | Intel Core i9-14900HX (24 cores)         |          |
-| RAM                      | 32 GB                                    |          |
-| OS                       | Ubuntu 22.04.5 LTS (kernel 6.8)          |          |
-| CPU time per frame       | 16.2 ms                                  |          |
-| Peak memory (RSS)        | ~220 MB                                  |          |
+|                          | Laptop 1                                 | Laptop 2                                 |
+|--------------------------|------------------------------------------|------------------------------------------|
+| Model                    | Lenovo Legion Pro 7 16IRX9H              |   MacBook Pro MGDN4ZE/A                   |
+| CPU                      | Intel Core i9-14900HX (24 cores)         |   Apple M5 Pro (15 cores)                 |
+| RAM                      | 32 GB                                    |   24 GB                                   |
+| OS                       | Ubuntu 22.04.5 LTS (kernel 6.8)          |   macOS 27.2.1                            |
+| CPU time per frame       | 16.2 ms                                  |   8.1 ms                                  |
+| Peak memory (RSS)        | ~220 MB                                  |   337 MB                                  |
+
+! On macOS, `os.sched_setaffinity` is unavailable and MediaPipe's Python Tasks API does not expose a thread-count limit. While OpenCV (`cv2.setNumThreads(1)`), Python glue, and `extended_fingers` geometry run on a single core, MediaPipe's internal XNNPACK delegate still schedules neural network inference across multiple cores. This situation cannot be bypassed on macOS . The result of such behaviour is `CPU time per frame (8.1 ms) > Wall time (6.5 ms)` on macOS, so around 1.25 cores were utilized for the benchmark on average.
+
+The time was measured:
+
+|Metric|Python Function|What it actually counts|
+|--------------------------|--------------------------|--------------------------|
+|Wall time                 | `time.perf_counter()`    |actual real time passed from t0 to t1|
+|CPU time                  |`time.process_time()`     |active SPU cycles summed across all threads |
