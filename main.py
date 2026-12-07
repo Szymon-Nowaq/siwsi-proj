@@ -56,7 +56,7 @@ def parse_args():
     p.add_argument("--width", type=int, default=320)
     p.add_argument("--height", type=int, default=240)
     p.add_argument("--fps", type=float, default=15, help="processing rate cap (0 = unlimited)")
-    p.add_argument("--hands", type=int, default=1, choices=(1, 2), help="2 = count up to 10")
+    p.add_argument("--hands", type=int, default=1, choices=(1, 2, 3,4), help="2 = count up to 10")
     p.add_argument("--model", default=DEFAULT_MODEL)
     p.add_argument("--headless", action="store_true", help="no window, print count to stdout")
     p.add_argument("--no-mirror", action="store_true")

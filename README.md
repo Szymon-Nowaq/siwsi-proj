@@ -3,15 +3,18 @@
 Counts the fingers shown to the camera (0–5, or 0–10 with `--hands 2`) using
 MediaPipe Hands plus a few geometry rules on its 21 landmarks.
 
-## How it works
 
-1. MediaPipe runs in `VIDEO` mode. A palm detector finds the hand, then a landmark
-   model tracks it. While tracking holds, the palm detector is skipped, which saves CPU.
-2. For each hand (`counter.py: extended_fingers`), using only distance ratios so it works in any rotation:
-   - index–pinky: the finger is up if its tip is farther from the wrist than its PIP joint;
-   - thumb: up if its tip is farther from the pinky base than the thumb IP joint,
-     and farther from the index base than `0.6 × palm length` (`THUMB_SPREAD`).
-3. The shown number is the most common count over the last 5 frames.
+## Models
+
+1. Paper - Zhang et al., 2020, „MediaPipe Hands: On-device Real-time Hand Tracking”. After that developed by google. 
+2. Data:
+  - 6k hand photos with labeled bounding boxes 
+  - 10k photo with labeled hand landmarks
+  - 100k synthetic 3d hand-models with 3d hand landmarks
+3. Models:
+  - Palm detector - produces hand bounding box,
+  - Landmark detector - finds hand landmark (in tracking mode, until below confidence).
+4. Counter - Based on position between finger tip and proper joint we can define how many fingers are up.
 
 ## Setup
 
